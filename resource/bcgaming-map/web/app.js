@@ -42,6 +42,5 @@
     if (message.action === 'postal') el('postal-value').textContent = message.code || 'Not available';
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
-  document.body.classList.add('visible');
-  post('refresh').then(data => { if (data && Object.keys(data).length) renderData(data); });
+  // The NUI stays hidden until the /bcmap command or F7 opens it.
 })();
