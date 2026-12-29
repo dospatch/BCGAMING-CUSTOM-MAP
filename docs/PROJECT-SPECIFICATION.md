@@ -9,7 +9,8 @@
 
 ## Core map and navigation
 - Full-map view with pan, zoom, layer visibility, legend, and location search.
-- Postal lookup and nearest-postal display using verified GTA world coordinates.
+- Original BCGAMING hybrid postal system: geographic grid sectors organize four-digit code bands; each postal anchor is placed at a useful, road-aware access point and verified in GTA world coordinates. Proposed regional bands and reserved ranges are documented in `docs/POSTAL-SYSTEM-DESIGN.md`.
+- Postal lookup and nearest-postal display using verified GTA world coordinates; no guessed points or imported unverified data.
 - Street and road labels, districts, neighborhoods, landmarks, and highway identifiers.
 - GPS waypoint support and location sharing.
 - Every postal/POI record must carry provenance and verification status. Do not ship guessed coordinates or placeholder postal codes as verified data.
