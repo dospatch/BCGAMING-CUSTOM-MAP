@@ -37,6 +37,26 @@ RegisterCommand(Config.Commands.postal, function()
     TriggerServerEvent('bcgaming-map:server:nearestPostal', { x = coords.x, y = coords.y, z = coords.z })
 end, false)
 
+-- Developer utility: prints a copyable GTA world-coordinate capture to F8.
+-- This is read-only and local to the invoking client; it never writes postal data.
+RegisterCommand(Config.Commands.captureCoords or 'bcmapcoords', function()
+    local ped = PlayerPedId()
+    local coords = GetEntityCoords(ped)
+    local streetHash, crossingHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
+    local capture = {
+        x = tonumber(('%0.3f'):format(coords.x)),
+        y = tonumber(('%0.3f'):format(coords.y)),
+        z = tonumber(('%0.3f'):format(coords.z)),
+        heading = tonumber(('%0.2f'):format(GetEntityHeading(ped))),
+        street = GetStreetNameFromHashKey(streetHash),
+        crossStreet = crossingHash ~= 0 and GetStreetNameFromHashKey(crossingHash) or nil,
+        zone = GetNameOfZone(coords.x, coords.y, coords.z),
+        captureType = 'candidate-only-not-verified'
+    }
+    print(('[BCGAMING MAP COORD CAPTURE] %s'):format(json.encode(capture)))
+    notify('Coordinate capture printed to F8. This is a candidate, not a verified postal.')
+end, false)
+
 RegisterNetEvent('bcgaming-map:client:response', function(id, result)
     local cb = pending[id]
     if cb then
