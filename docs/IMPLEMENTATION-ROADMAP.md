@@ -7,7 +7,8 @@
 - [ ] Record framework, inventory, database, and permission assumptions before implementation.
 
 ## Phase 1 — Verified map data foundation
-- [ ] Select a legally reusable base map/artwork source and record its license.
+- [x] Research candidate basemap/postal sources and document licensing/provenance gaps in `docs/MAP-DATA-SOURCE-REVIEW.md`.
+- [ ] Select a legally reusable base map/artwork source and record its license (blocked pending upstream image-rights confirmation or an original basemap).
 - [ ] Define world-coordinate to map-pixel transform and validate it in-game.
 - [ ] Import postal dataset only after source/license review.
 - [ ] Verify postal locations against GTA world coordinates.
