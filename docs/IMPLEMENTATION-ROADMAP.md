@@ -18,7 +18,8 @@
 - [ ] Author original postal anchors in-game, one region/sector at a time.
 - [ ] Verify postal locations against GTA world coordinates and promote only reviewed records.
 - [ ] Build districts, streets, highways, landmarks, and service jurisdictions.
-- [ ] Add automated validation for JSON, code/ID uniqueness, region/sector references, provenance and verified-only runtime behavior.
+- [x] Add first-pass offline JSON/code/ID/region/sector/coordinate/provenance validator (`tools/validate_postals.py`).
+- [ ] Run the validator in the local development checkout and add automated test fixtures for invalid records and verified-only runtime behavior.
 
 ## Phase 2 — Standalone FiveM resource
 - [x] Resource manifest, configuration, client/server separation.
