@@ -174,7 +174,7 @@ def validate(postals_doc, sectors_doc) -> list[str]:
             errors.append(f"{label}.regionId does not match code region digit")
 
         sector_id = record.get("sectorId")
-        sector = sector_by_id.get(sector_id)
+        sector = sector_by_id.get(sector_id) if isinstance(sector_id, str) else None
         if not sector:
             errors.append(f"{label}.sectorId references unknown sector: {sector_id}")
         elif sector["regionDigit"] != code[0] or sector["sectorNumber"] != code[1:3]:
@@ -188,7 +188,7 @@ def validate(postals_doc, sectors_doc) -> list[str]:
             ids_seen.add(record_id)
 
         state = record.get("status")
-        if state not in VALID_POSTAL_STATES:
+        if not isinstance(state, str) or state not in VALID_POSTAL_STATES:
             errors.append(f"{label}.status must be one of {sorted(VALID_POSTAL_STATES)}")
         verified = record.get("verified")
         if not isinstance(verified, bool):
