@@ -14,12 +14,17 @@
 - [x] Define four-digit R-AAA numbering: region digit plus three-digit region-wide anchor sequence, allocated in geographic-sector order; sector remains explicit metadata.
 - [x] Create empty postal register and empty sector register; no postal codes or coordinates assigned.
 - [x] Document immutable dated postal snapshots and offline backup requirements.
+- [x] Create complete r2 checkpoint containing both canonical empty registers and recovery notes.
+- [x] Add read-only client-side `/bcmapcoords` capture command for candidate GTA world coordinates, heading, street/cross-street and zone.
+- [x] Document coordinate calibration, sector boundary review and road-aware anchor collection workflow.
+- [ ] Select/approve basemap artwork and calibrate it using distributed in-game control points.
 - [ ] Establish geographic sector boundaries after basemap coordinate calibration.
 - [ ] Author original postal anchors in-game, one region/sector at a time.
 - [ ] Verify postal locations against GTA world coordinates and promote only reviewed records.
 - [ ] Build districts, streets, highways, landmarks, and service jurisdictions.
 - [x] Add first-pass offline JSON/code/ID/region/sector/coordinate/provenance validator (`tools/validate_postals.py`).
-- [ ] Run the validator in the local development checkout and add automated test fixtures for invalid records and verified-only runtime behavior.
+- [x] Add regression test fixtures for empty register acceptance, duplicate codes, reserved prefixes, invalid sector references and verified-record requirements.
+- [ ] Run the validator and regression tests in the local development checkout; resolve any environment-specific issues.
 
 ## Phase 2 — Standalone FiveM resource
 - [x] Resource manifest, configuration, client/server separation.
