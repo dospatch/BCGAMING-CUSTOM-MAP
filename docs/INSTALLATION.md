@@ -7,6 +7,7 @@
 4. To allow dispatch viewing, grant the permission only to approved roles:
    `add_ace group.admin bcgaming.map.dispatch allow`
 5. Start with `/bcmap` to open the map shell and `/postal` to test postal lookup.
+6. For development coordinate capture, use `/bcmapcoords` while standing at a candidate point. Open F8 and copy the line beginning `[BCGAMING MAP COORD CAPTURE]`. This is a local, read-only candidate capture; it does not create a postal or verify the location.
 
 ## Optional BC-MDT dispatch adapter
 The adapter is disabled by default. It reads the existing `bc_mdt_calls` and `bc_mdt_units` tables and does not modify them. It requires oxmysql and the existing BC-MDT schema. After testing and reviewing department permissions, set `Config.Integrations.bcmdt = true`.
