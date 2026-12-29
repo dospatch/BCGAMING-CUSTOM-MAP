@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "empty-awaiting-coordinate-calibration",
+  "coordinateSystem": "gta-world-xyz",
+  "ordering": {
+    "sectorSequence": "south-to-north; west-to-east within comparable bands",
+    "anchorSequence": "reviewed road/access hierarchy within each sector"
+  },
+  "regions": [
+    { "regionDigit": "1", "regionId": "los-santos-core", "status": "proposed", "sectors": [] },
+    { "regionDigit": "2", "regionId": "los-santos-outer", "status": "proposed", "sectors": [] },
+    { "regionDigit": "3", "regionId": "western-blaine-county", "status": "proposed", "sectors": [] },
+    { "regionDigit": "4", "regionId": "sandy-shores-alamo-sea", "status": "proposed", "sectors": [] },
+    { "regionDigit": "5", "regionId": "eastern-blaine-county", "status": "proposed", "sectors": [] },
+    { "regionDigit": "6", "regionId": "northern-blaine-county", "status": "proposed", "sectors": [] },
+    { "regionDigit": "7", "regionId": "highlands-wilderness", "status": "proposed", "sectors": [] }
+  ]
+}
