@@ -5,11 +5,21 @@
 - `/bcmap` command and F7 key mapping.
 - `/postal` command and nearest-postal lookup engine.
 - Empty, explicitly unverified postal dataset; no invented codes or coordinates.
+- Original BCGAMING hybrid postal design with R-SS-AA numbering and proposed regional bands.
+- Empty geographic sector register; no boundaries or anchors assigned.
+- Dated immutable postal snapshot and documented offline backup procedure.
 - BCGAMING navy/gold NUI map foundation with layer toggles.
 - Server-side ACE permission checks for map editor and dispatch viewing.
 - Admin creation of POI and zone records with validation and unverified status.
 - Optional read-only BC-MDT dispatch adapter for active calls and on-duty units.
 - Data file contracts for businesses, roads, buildings, and jurisdictions.
+
+## Postal system decisions (2026-12-29)
+- Hybrid approach approved: geographic sectors organize numbering; road/access anchors determine useful postal locations.
+- Four-digit structure is `R-SS-AA`: region digit + two-digit sector + two-digit anchor sequence.
+- Region bands 1–7 are proposed; 8 and 9 remain reserved.
+- No postal codes, sector boundaries or coordinates have been assigned. The postal register remains empty and runtime remains verified-only.
+- Initial empty register snapshot is stored under `backups/postals/2026-12-29/`; keep a second copy outside the Git working folder.
 
 ## Map source review (2026-12-29)
 - Reviewed FiveNet livemap tiles, Oulsen postal map, DevBlocky postal data, VIRUXE GTAV coordinate lookup, Flamm64 world map, and a GTA: San Andreas (wrong game) vector map.
@@ -19,11 +29,12 @@
 
 ## Not complete yet
 - Coordinate-aligned San Andreas base map artwork.
-- Verified postal, road, district, landmark, jurisdiction and POI datasets.
+- Verified sector boundaries and postal, road, district, landmark, jurisdiction and POI datasets.
+- Automated postal-data validation and source/provenance checks.
 - Production search and map projection.
 - Full traffic/speed-limit management, business directory workflows, weather/road state feeds, and floor-plan viewer/editor.
 - Full polygon editor, edit/archive controls, and durable audit log.
 - Staging-server and multiplayer testing.
 
 ## Safety
-No BC-MDT files, SQL schema, live server resources, or existing databases were changed by this work.
+No BC-MDT files, SQL schema, live server resources, or existing databases were changed by this work. No live deployment is authorized or performed.
