@@ -11,7 +11,7 @@
 - [ ] Select a legally reusable base map/artwork source and record its license (blocked pending upstream image-rights confirmation or an original basemap).
 - [ ] Define world-coordinate to map-pixel transform and validate it in-game.
 - [x] Approve original hybrid grid-and-road postal numbering design (`docs/POSTAL-SYSTEM-DESIGN.md`).
-- [x] Define four-digit R-SS-AA numbering: region digit, geographic sector, reviewed road/access anchor sequence.
+- [x] Define four-digit R-AAA numbering: region digit plus three-digit region-wide anchor sequence, allocated in geographic-sector order; sector remains explicit metadata.
 - [x] Create empty postal register and empty sector register; no postal codes or coordinates assigned.
 - [x] Document immutable dated postal snapshots and offline backup requirements.
 - [ ] Establish geographic sector boundaries after basemap coordinate calibration.
