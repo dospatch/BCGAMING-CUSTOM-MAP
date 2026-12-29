@@ -1,0 +1,49 @@
+# Implementation Roadmap
+
+## Phase 0 — Repository and compatibility audit
+- [x] Confirm dedicated repository exists.
+- [x] Create isolated feature branch for map foundation.
+- [ ] Inspect existing server, BC-MDT, dispatch, and weather integration contracts.
+- [ ] Record framework, inventory, database, and permission assumptions before implementation.
+
+## Phase 1 — Verified map data foundation
+- [ ] Select a legally reusable base map/artwork source and record its license.
+- [ ] Define world-coordinate to map-pixel transform and validate it in-game.
+- [ ] Import postal dataset only after source/license review.
+- [ ] Verify postal locations against GTA world coordinates.
+- [ ] Build districts, streets, highways, landmarks, and service jurisdictions.
+- [ ] Add data validation scripts and provenance metadata.
+
+## Phase 2 — Standalone FiveM resource
+- [ ] Resource manifest, configuration, client/server separation.
+- [ ] Postal command and nearest-postal HUD.
+- [ ] NUI map with pan/zoom, search, legend, and layer toggles.
+- [ ] Waypoint and coordinate sharing.
+- [ ] Performance checks for large marker sets.
+
+## Phase 3 — Operational layers
+- [ ] Traffic and speed-limit zones.
+- [ ] Business directory with public/private field separation.
+- [ ] Safe/restricted areas and optional server enforcement adapters.
+- [ ] Weather and road-condition layer.
+- [ ] Building directory and floor maps.
+
+## Phase 4 — Emergency operations
+- [ ] LSPD, BCSO, SAHP, and EMS jurisdiction layers.
+- [ ] Permission-scoped live calls and unit tracking.
+- [ ] Cleanup on call closure, unit status change, and player disconnect.
+- [ ] Optional BC-MDT/dispatch adapter with versioned events.
+
+## Phase 5 — Admin editor and release
+- [ ] ACE/framework permission checks on the server.
+- [ ] Validated create/update/archive workflows.
+- [ ] Immutable audit trail for editor changes.
+- [ ] Test matrix, installation guide, rollback notes, and release package.
+- [ ] Deploy only after explicit approval; no live-server changes during development.
+
+## Definition of done
+- Postal and POI coordinates are verified and attributable to a source.
+- All requested overlays can be independently enabled/disabled.
+- Unauthorized users cannot access editor actions or restricted operational data.
+- Missing optional integrations do not crash the resource.
+- No existing server resource, database, or repository content is deleted or overwritten.
