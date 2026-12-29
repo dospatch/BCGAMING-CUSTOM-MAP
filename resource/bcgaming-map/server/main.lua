@@ -92,7 +92,7 @@ RegisterNetEvent('bcgaming-map:server:nearestPostal', function(coords)
     local nearest, nearestDistance
     for _, item in ipairs(data.postals or {}) do
         local x, y = tonumber(item.x), tonumber(item.y)
-        if x and y and type(item.code) == 'string' then
+        if x and y and type(item.code) == 'string' and item.verified == true then
             local dx, dy = coords.x - x, coords.y - y
             local distance = math.sqrt(dx * dx + dy * dy)
             if not nearestDistance or distance < nearestDistance then
