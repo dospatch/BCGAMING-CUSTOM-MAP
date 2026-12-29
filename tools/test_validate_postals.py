@@ -9,7 +9,7 @@ from __future__ import annotations
 import copy
 import unittest
 
-from validate_postals import validate
+from tools.validate_postals import validate
 
 
 def valid_documents():
