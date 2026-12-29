@@ -11,7 +11,8 @@
 - Dated immutable postal snapshots and documented offline backup procedure; r2 contains both canonical empty registers and recovery notes.
 - Coordinate calibration and sector-boundary workflow documented in `docs/POSTAL-SECTOR-CALIBRATION-PLAN.md`.
 - First-pass offline postal/sector validation script at `tools/validate_postals.py`.
-- Regression test fixtures at `tools/test_validate_postals.py` (execution in the local development checkout remains pending).
+- Regression test fixtures at `tools/test_validate_postals.py`, including a reviewed-sector verification gate.
+- GitHub Actions workflow at `.github/workflows/validate-postals.yml` to validate canonical registers and run regression tests on relevant pushes/pull requests; first hosted run has not yet been confirmed.
 - BCGAMING navy/gold NUI map foundation with layer toggles.
 - Server-side ACE permission checks for map editor and dispatch viewing.
 - Admin creation of POI and zone records with validation and unverified status.
@@ -36,7 +37,7 @@
 ## Not complete yet
 - Coordinate-aligned San Andreas base map artwork and calibrated world-to-pixel transform.
 - Verified sector boundaries and postal, road, district, landmark, jurisdiction and POI datasets.
-- Local execution of validator and regression tests.
+- First hosted GitHub Actions validation run (workflow committed; result pending).
 - Production search and map projection.
 - Full traffic/speed-limit management, business directory workflows, weather/road state feeds, and floor-plan viewer/editor.
 - Full polygon editor, edit/archive controls, and durable audit log.
