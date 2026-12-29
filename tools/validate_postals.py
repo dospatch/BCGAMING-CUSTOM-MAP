@@ -143,6 +143,7 @@ def validate(postals_doc, sectors_doc) -> list[str]:
                     "regionDigit": digit,
                     "regionId": region_id,
                     "sectorNumber": number,
+                    "status": sector.get("status"),
                 }
 
     records = postals_doc.get("postals")
@@ -198,6 +199,8 @@ def validate(postals_doc, sectors_doc) -> list[str]:
         if state == "verified" and verified is not True:
             errors.append(f"{label}: status='verified' requires verified=true")
         if verified is True:
+            if sector and sector.get("status") != "reviewed":
+                errors.append(f"{label}: verified postal requires a reviewed sector")
             for field in ("sourceRef", "verificationNotes", "verifiedAt"):
                 if not isinstance(record.get(field), str) or not record[field].strip():
                     errors.append(f"{label}.{field} is required for a verified postal")
