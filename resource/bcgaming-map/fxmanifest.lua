@@ -26,6 +26,7 @@ files {
     'web/style.css',
     'web/app.js',
     'data/postals.json',
+    'data/postal-sectors.json',
     'data/pois.json',
     'data/zones.json',
     'data/businesses.json',
