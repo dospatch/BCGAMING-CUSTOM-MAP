@@ -5,7 +5,7 @@
 - `/bcmap` command and F7 key mapping.
 - `/postal` command and nearest-postal lookup engine.
 - Empty, explicitly unverified postal dataset; no invented codes or coordinates.
-- Original BCGAMING hybrid postal design with R-SS-AA numbering and proposed regional bands.
+- Original BCGAMING hybrid postal design with R-AAA numbering and proposed regional bands.
 - Empty geographic sector register; no boundaries or anchors assigned.
 - Dated immutable postal snapshot and documented offline backup procedure.
 - First-pass offline postal/sector validation script at `tools/validate_postals.py` (local execution and test fixtures still pending).
@@ -17,7 +17,7 @@
 
 ## Postal system decisions (2026-12-29)
 - Hybrid approach approved: geographic sectors organize numbering; road/access anchors determine useful postal locations.
-- Four-digit structure is `R-SS-AA`: region digit + two-digit sector + two-digit anchor sequence.
+- Four-digit structure is `R-AAA`: region digit + three-digit region-wide anchor sequence (sector stored separately).
 - Region bands 1–7 are proposed; 8 and 9 remain reserved.
 - No postal codes, sector boundaries or coordinates have been assigned. The postal register remains empty and runtime remains verified-only.
 - Initial empty register snapshot is stored under `backups/postals/2026-12-29/`; keep a second copy outside the Git working folder.
