@@ -32,5 +32,6 @@ files {
     'data/roads.json',
     'data/buildings.json',
     'data/jurisdictions.json',
-    'data/audit.json'
+    'data/audit.json',
+    'data/weather.json'
 }
