@@ -10,8 +10,11 @@
 - [x] Research candidate basemap/postal sources and document licensing/provenance gaps in `docs/MAP-DATA-SOURCE-REVIEW.md`.
 - [ ] Select a legally reusable base map/artwork source and record its license (blocked pending upstream image-rights confirmation or an original basemap).
 - [ ] Define world-coordinate to map-pixel transform and validate it in-game.
-- [ ] Import postal dataset only after source/license review.
-- [ ] Verify postal locations against GTA world coordinates.
+- [x] Define original hybrid grid-and-road postal strategy and proposed regional number bands (`docs/POSTAL-SYSTEM-DESIGN.md`).
+- [x] Create an empty, versioned postal register with proposed/reserved bands; no postal points assigned.
+- [ ] Establish geographic sector boundaries after basemap coordinate calibration.
+- [ ] Author original postal anchors in-game, one region at a time.
+- [ ] Verify postal locations against GTA world coordinates and promote only reviewed records.
 - [ ] Build districts, streets, highways, landmarks, and service jurisdictions.
 - [ ] Add data validation scripts and provenance metadata.
 
