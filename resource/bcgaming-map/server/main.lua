@@ -23,6 +23,22 @@ local function readData(key)
     return decoded
 end
 
+local function appendAudit(actor, action, details)
+    local raw = LoadResourceFile(GetCurrentResourceName(), 'data/audit.json')
+    local ok, store = pcall(json.decode, raw or '{"schemaVersion":1,"entries":[]}')
+    if not ok or type(store) ~= 'table' then store = { schemaVersion = 1, entries = {} } end
+    store.entries = store.entries or {}
+    store.entries[#store.entries + 1] = {
+        actor = actor,
+        action = action,
+        details = details or {},
+        at = os.date('!%Y-%m-%dT%H:%M:%SZ')
+    }
+    while #store.entries > 500 do table.remove(store.entries, 1) end
+    local encoded = json.encode(store)
+    return SaveResourceFile(GetCurrentResourceName(), 'data/audit.json', encoded, -1)
+end
+
 local function writeData(key, value)
     local path = Config.DataFiles[key]
     if not path then return false end
@@ -142,7 +158,9 @@ RegisterNetEvent('bcgaming-map:server:createMapItem', function(id, data)
         TriggerClientEvent('bcgaming-map:client:response', src, id, { ok = false, error = 'Could not save map data' })
         return
     end
-    print(('[bcgaming-map] %s created map %s: %s'):format(GetPlayerName(src) or 'Console', kind, label))
+    local actor = GetPlayerName(src) or 'Console'
+    appendAudit(actor, 'map_item.create', { kind = kind, id = item.id, label = label, x = x, y = y })
+    print(('[bcgaming-map] %s created map %s: %s'):format(actor, kind, label))
     TriggerClientEvent('bcgaming-map:client:response', src, id, { ok = true, item = item })
 end)
 
