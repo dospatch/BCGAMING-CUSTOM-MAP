@@ -8,6 +8,7 @@
 - Original BCGAMING hybrid postal design with R-SS-AA numbering and proposed regional bands.
 - Empty geographic sector register; no boundaries or anchors assigned.
 - Dated immutable postal snapshot and documented offline backup procedure.
+- First-pass offline postal/sector validation script at `tools/validate_postals.py` (local execution and test fixtures still pending).
 - BCGAMING navy/gold NUI map foundation with layer toggles.
 - Server-side ACE permission checks for map editor and dispatch viewing.
 - Admin creation of POI and zone records with validation and unverified status.
