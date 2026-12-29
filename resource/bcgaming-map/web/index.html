@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCGAMING San Andreas Operations Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app" aria-label="BCGAMING map">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">BC</span><div><strong>BCGAMING</strong><small>SAN ANDREAS OPERATIONS MAP</small></div></div>
+      <div class="top-actions"><span id="connection" class="status">DEVELOPMENT FOUNDATION</span><button id="close" class="icon-button" aria-label="Close map">×</button></div>
+    </header>
+    <section class="workspace">
+      <aside class="sidebar">
+        <h1>Map layers</h1>
+        <p class="muted">Toggle available data layers. Empty layers remain hidden until verified data is added.</p>
+        <div id="layers" class="layers">
+          <label><input type="checkbox" data-layer="postals" checked> Postal codes</label>
+          <label><input type="checkbox" data-layer="pois" checked> Points of interest</label>
+          <label><input type="checkbox" data-layer="zones" checked> Safe / restricted zones</label>
+          <label><input type="checkbox" data-layer="businesses"> Businesses</label>
+          <label><input type="checkbox" data-layer="roads"> Roads / speed limits</label>
+          <label><input type="checkbox" data-layer="buildings"> Buildings / interiors</label>
+          <label><input type="checkbox" data-layer="jurisdictions"> Agency jurisdictions</label>
+        </div>
+        <div class="sidebar-footer"><button id="refresh" class="secondary">Refresh map data</button></div>
+      </aside>
+      <section class="map-panel">
+        <div class="map-heading"><div><h2>San Andreas</h2><p id="map-subtitle" class="muted">Coordinate-aligned basemap pending calibration</p></div><span class="pill">STAGING ONLY</span></div>
+        <div class="map-placeholder">
+          <div class="crosshair">＋</div>
+          <strong>Map foundation is online</strong>
+          <p>A licensed, coordinate-aligned world map has not been installed yet.</p>
+          <p class="muted">No locations or postal markers are being guessed or displayed.</p>
+        </div>
+        <div class="data-strip" id="data-summary">Waiting for server data…</div>
+      </section>
+      <aside class="details">
+        <h2>Operations</h2>
+        <div class="info-card"><span class="eyebrow">NEAREST POSTAL</span><strong id="postal-value">Not available</strong><small>Verified postal dataset required</small></div>
+        <div class="info-card"><span class="eyebrow">DISPATCH</span><strong id="dispatch-value">Disabled</strong><small>BC-MDT adapter is off by default</small></div>
+        <div class="info-card"><span class="eyebrow">MAP EDITOR</span><strong id="editor-value">Permission checked</strong><small>Editor actions are not exposed in this foundation UI</small></div>
+        <p id="notice" class="notice" role="status">Development interface loaded. Live server changes are not part of this test.</p>
+      </aside>
+    </section>
+    <footer>BCGAMING • DEVELOPMENT BUILD 0.1.0 • UNVERIFIED DATA IS NEVER SHOWN AS OFFICIAL</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
