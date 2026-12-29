@@ -16,17 +16,16 @@ A postal is a dispatch/navigation reference anchored to a verified world coordin
 
 ## 2. Four-digit numbering structure
 
-The four digits follow this structure: **R-SS-AA** (stored without separators).
+The four digits follow this structure: **R-AAA** (stored without separators).
 
 - **R — Region digit:** identifies the broad planning region.
-- **SS — Sector number:** identifies a documented geographic sector inside that region.
-- **AA — Anchor sequence:** identifies a useful road/access anchor inside that sector.
+- **AAA — Region-wide anchor sequence:** identifies a useful road/access anchor within the region. The sector remains explicit metadata on the postal record; it is not encoded into the four-digit code.
 
-Example only: `1-03-07` would mean region 1, sector 03, anchor 07. This is a format illustration, not an assigned postal.
+Example only: `1037` would mean region 1 and region-wide anchor sequence 037. Its sector is recorded separately in the postal record. This is a format illustration, not an assigned postal.
 
-Sector IDs are stable once published. Sector numbering is assigned after boundaries are drawn, using a documented south-to-north progression and west-to-east ordering within comparable bands. Within each sector, anchor numbers follow a reviewed road/access sequence: primary roads and major junctions first, then secondary roads and named access points. Do not infer an anchor's location from its number alone.
+Sector IDs are stable once published. Sector numbering is assigned after boundaries are drawn, using a documented south-to-north progression and west-to-east ordering within comparable bands. Postal sequence numbers are allocated region-wide by traversing sectors in that order; within each sector, anchors follow a reviewed road/access sequence: primary roads and major junctions first, then secondary roads and named access points. Do not infer a sector or exact location from the code alone.
 
-The two-digit anchor sequence supports up to 99 anchors per sector. If a sector needs more, split it into smaller sectors through a reviewed versioned change; do not silently overflow or renumber published codes.
+The three-digit sequence supports up to 999 anchors per region. If a region approaches capacity, review the numbering plan before assigning further codes; never silently overflow or renumber published codes.
 
 ## 3. Proposed regional number bands
 
@@ -65,7 +64,7 @@ The sector register is `resource/bcgaming-map/data/postal-sectors.json`. It begi
 
 Each postal record should contain:
 
-- `code`: four-digit string.
+- `code`: four-digit string in R-AAA format (region digit + three-digit region-wide sequence).
 - `id`: stable internal identifier.
 - `regionId` and `sectorId`: geographic grouping.
 - `label`: concise human-readable location.
