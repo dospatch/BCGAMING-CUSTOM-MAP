@@ -10,7 +10,7 @@ The canonical development postal register is `resource/bcgaming-map/data/postals
 
 ## Snapshot contents
 Each snapshot folder must contain:
-- Exact `postals.json` bytes from the canonical register at that point.
+- Exact `postals.json` and `postal-sectors.json` bytes from the canonical registers at that point.
 - A short `README.md` recording snapshot date, branch, source commit, author, reason and verification status.
 - Optional validation report for the snapshot.
 
