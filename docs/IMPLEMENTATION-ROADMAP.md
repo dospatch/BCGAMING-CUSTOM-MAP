@@ -15,10 +15,11 @@
 - [ ] Add data validation scripts and provenance metadata.
 
 ## Phase 2 — Standalone FiveM resource
-- [ ] Resource manifest, configuration, client/server separation.
-- [ ] Postal command and nearest-postal HUD.
-- [ ] NUI map with pan/zoom, search, legend, and layer toggles.
-- [ ] Waypoint and coordinate sharing.
+- [x] Resource manifest, configuration, client/server separation.
+- [x] Postal command and nearest-postal lookup engine (awaits verified data).
+- [x] NUI map foundation with layer toggles and BCGAMING branding (geographic projection/artwork pending).
+- [x] Waypoint callback for known world coordinates.
+- [ ] Pan/zoom over the coordinate-aligned geographic artwork, searchable verified datasets, and map legend.
 - [ ] Performance checks for large marker sets.
 
 ## Phase 3 — Operational layers
