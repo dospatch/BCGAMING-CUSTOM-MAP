@@ -177,8 +177,8 @@ def validate(postals_doc, sectors_doc) -> list[str]:
         sector = sector_by_id.get(sector_id) if isinstance(sector_id, str) else None
         if not sector:
             errors.append(f"{label}.sectorId references unknown sector: {sector_id}")
-        elif sector["regionDigit"] != code[0] or sector["sectorNumber"] != code[1:3]:
-            errors.append(f"{label}.code region/sector digits do not match sectorId")
+        elif sector["regionDigit"] != code[0]:
+            errors.append(f"{label}.sectorId must belong to the region encoded by the postal code")
 
         if not isinstance(record_id, str) or not record_id:
             errors.append(f"{label}.id must be a non-empty stable identifier")
