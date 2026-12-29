@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCGAMING San Andreas Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="crest">BC</div><div><strong>BCGAMING</strong><small>SAN ANDREAS OPERATIONS MAP</small></div></div>
+      <div class="header-status"><span class="live-dot"></span> MAP SYSTEM <span class="version">FOUNDATION 0.1</span></div>
+      <button id="close" class="close" aria-label="Close map">×</button>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <label class="search-label" for="search">LOCATION SEARCH</label>
+        <input id="search" placeholder="Search postal, street, business…" autocomplete="off">
+        <div class="section-title">MAP LAYERS</div>
+        <div id="layers" class="layers"></div>
+        <div class="section-title">MAP TOOLS</div>
+        <button id="refresh" class="tool-button">↻ Refresh map data</button>
+        <button id="dispatch" class="tool-button">▣ Emergency dispatch</button>
+        <div id="editor-tools" class="editor-tools hidden">
+          <div class="section-title">ADMIN MAP EDITOR</div>
+          <select id="item-kind"><option value="poi">Point of interest</option><option value="zone">Zone marker</option></select>
+          <input id="item-label" placeholder="Label">
+          <input id="item-x" type="number" step="0.1" placeholder="World X">
+          <input id="item-y" type="number" step="0.1" placeholder="World Y">
+          <button id="save-item" class="gold-button">Save map item</button>
+          <small>Items are saved as unverified until reviewed in-game.</small>
+        </div>
+        <div class="sidebar-foot">NAVY • GOLD • SAN ANDREAS</div>
+      </aside>
+      <section class="map-area">
+        <div class="map-heading"><div><span class="eyebrow">STATEWIDE COVERAGE</span><h1>San Andreas</h1><p>Los Santos · Blaine County · Surrounding regions</p></div><div class="postal-pill">NEAREST POSTAL <b id="postal">—</b></div></div>
+        <div id="map" class="map-canvas">
+          <div class="map-grid"></div>
+          <div class="map-watermark">BCGAMING</div>
+          <div class="map-message"><div class="map-symbol">⌖</div><h2>Geographic base map pending</h2><p>The coordinate-aligned San Andreas artwork and verified geographic datasets are not installed yet. This interface is ready for the real map layer.</p><span>NO PLACEHOLDER COORDINATES ARE BEING PRESENTED AS VERIFIED</span></div>
+          <div id="markers" class="markers"></div>
+          <div class="map-coordinates">WORLD COORDINATES • GTA V</div>
+        </div>
+        <footer><span id="status">Waiting for map data</span><span>BCGAMING • CUSTOM CARTOGRAPHY</span></footer>
+      </section>
+      <aside id="details" class="details"><div class="section-title">MAP INFORMATION</div><h3>Welcome to San Andreas</h3><p>Enable layers to view available map records. Search and GPS actions will become active as verified datasets are added.</p><div class="detail-card"><b>Geographic data</b><span>Awaiting verified import</span></div><div class="detail-card"><b>Emergency integration</b><span>Optional BC-MDT adapter</span></div><div class="detail-card"><b>Map editor</b><span>Server permission protected</span></div></aside>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
