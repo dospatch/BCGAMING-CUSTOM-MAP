@@ -9,7 +9,8 @@ Config.Brand = {
 
 Config.Commands = {
     open = 'bcmap',
-    postal = 'postal'
+    postal = 'postal',
+    captureCoords = 'bcmapcoords'
 }
 
 Config.KeyMapping = 'F7'
