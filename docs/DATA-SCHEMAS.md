@@ -4,20 +4,21 @@ All coordinates use GTA world coordinates (X/Y/Z), not latitude/longitude. A map
 
 ## Postal dataset
 
+The original BCGAMING postal plan uses a hybrid geographic-grid and road-anchor strategy. See `docs/POSTAL-SYSTEM-DESIGN.md` for proposed regional bands, placement rules, verification gates and rollout. Region bands remain proposals until coordinate calibration and sector mapping are complete.
+
 ```json
 {
-  "schemaVersion": 1,
-  "source": "dataset name and source URL",
-  "license": "license and attribution",
-  "retrievedAt": "YYYY-MM-DD",
-  "verification": "verified-in-game",
+  "schemaVersion": 2,
+  "source": null,
+  "verification": "design-only-empty",
+  "numberingPlan": { "strategy": "hybrid-grid-road", "status": "proposed", "codeLength": 4, "regionBands": [] },
   "postals": [
-    { "code": "postal-code", "x": 0.0, "y": 0.0, "z": 0.0, "verified": true, "sourceRef": "source record" }
+    { "id": "stable-id", "code": "1234", "regionId": "region-id", "sectorId": "sector-id", "label": "Reviewed location label", "roadName": "Road name", "crossStreet": null, "anchorType": "intersection", "x": 0.0, "y": 0.0, "z": 0.0, "status": "draft", "verified": false, "sourceRef": "source record", "verificationNotes": null, "verifiedAt": null }
   ]
 }
 ```
 
-Do not use the illustrative values above as actual San Andreas locations. Postal codes and coordinates must come from a reviewed dataset and be checked in-game.
+Do not use the illustrative values above as actual San Andreas locations. Postal codes and coordinates must be authored from reviewed GTA world coordinates and checked in-game. The runtime must continue to ignore every record unless verified is exactly true. Keep code values as strings.
 
 ## Points of interest
 
