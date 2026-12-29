@@ -59,8 +59,8 @@ def validate(postals_doc, sectors_doc) -> list[str]:
 
     if plan.get("strategy") != "hybrid-grid-road":
         errors.append("numberingPlan.strategy must be 'hybrid-grid-road'")
-    if plan.get("format") != "R-SS-AA" or plan.get("codeLength") != 4:
-        errors.append("numbering plan must declare four-digit R-SS-AA format")
+    if plan.get("format") != "R-AAA" or plan.get("codeLength") != 4:
+        errors.append("numbering plan must declare four-digit R-AAA format")
 
     bands = plan.get("regionBands")
     if not isinstance(bands, list):
