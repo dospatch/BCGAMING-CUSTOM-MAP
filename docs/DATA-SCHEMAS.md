@@ -1,24 +1,60 @@
 # Geographic and operational data schemas
 
-All coordinates use GTA world coordinates (X/Y/Z), not latitude/longitude. A map point is not considered geographically verified merely because it has numeric coordinates.
+All coordinates use GTA world coordinates (X/Y/Z), not latitude/longitude. A map point is not geographically verified merely because it has numeric coordinates.
 
 ## Postal dataset
 
-The original BCGAMING postal plan uses a hybrid geographic-grid and road-anchor strategy. See `docs/POSTAL-SYSTEM-DESIGN.md` for proposed regional bands, placement rules, verification gates and rollout. Region bands remain proposals until coordinate calibration and sector mapping are complete.
+The original BCGAMING postal plan uses a hybrid geographic-grid and road-anchor strategy. See:
+- `docs/POSTAL-SYSTEM-DESIGN.md` for numbering, placement and verification rules.
+- `docs/POSTAL-BACKUP-AND-CHANGE-CONTROL.md` for immutable snapshots and recovery.
+- `resource/bcgaming-map/data/postal-sectors.json` for the initially empty geographic sector register.
+
+Four-digit codes use the `R-SS-AA` structure: one region digit, two sector digits, and two anchor-sequence digits. Store codes as strings. Region/sector geometry must be reviewed before any anchor numbers are assigned.
+
+Postal register example (illustrative only; do not use these values as real San Andreas locations):
 
 ```json
 {
   "schemaVersion": 2,
   "source": null,
   "verification": "design-only-empty",
-  "numberingPlan": { "strategy": "hybrid-grid-road", "status": "proposed", "codeLength": 4, "regionBands": [] },
+  "numberingPlan": {
+    "strategy": "hybrid-grid-road",
+    "status": "proposed",
+    "format": "R-SS-AA",
+    "codeLength": 4,
+    "regionBands": [],
+    "sectorRegister": "postal-sectors.json",
+    "assignmentRule": "region digit + two-digit geographic sector + two-digit reviewed anchor sequence"
+  },
   "postals": [
-    { "id": "stable-id", "code": "1234", "regionId": "region-id", "sectorId": "sector-id", "label": "Reviewed location label", "roadName": "Road name", "crossStreet": null, "anchorType": "intersection", "x": 0.0, "y": 0.0, "z": 0.0, "status": "draft", "verified": false, "sourceRef": "source record", "verificationNotes": null, "verifiedAt": null }
+    {
+      "id": "stable-id",
+      "code": "1037",
+      "regionId": "los-santos-core",
+      "sectorId": "los-santos-core-03",
+      "label": "Reviewed location label",
+      "roadName": "Road name",
+      "crossStreet": null,
+      "anchorType": "intersection",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "status": "draft",
+      "verified": false,
+      "sourceRef": "source record",
+      "verificationNotes": null,
+      "verifiedAt": null
+    }
   ]
 }
 ```
 
-Do not use the illustrative values above as actual San Andreas locations. Postal codes and coordinates must be authored from reviewed GTA world coordinates and checked in-game. The runtime must continue to ignore every record unless verified is exactly true. Keep code values as strings.
+The sample code and coordinates are format examples only. Postal codes and coordinates must be authored from reviewed GTA world coordinates and checked in-game. The runtime must continue to ignore every record unless `verified` is exactly `true`.
+
+## Postal sector register
+
+`postal-sectors.json` stores region and sector definitions separately from postal anchors. Each populated sector should have a stable ID, region digit/ID, two-digit sector number, display label, boundary geometry or reviewed boundary reference, ordering rationale, status, source/provenance, reviewer and verification date. It currently contains proposed regions with empty sector arrays; no boundaries have been invented.
 
 ## Points of interest
 
