@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "source": null,
+  "verification": "design-only-empty",
+  "numberingPlan": {
+    "strategy": "hybrid-grid-road",
+    "status": "proposed",
+    "format": "R-SS-AA",
+    "codeLength": 4,
+    "regionBands": [
+      { "prefix": "1", "regionId": "los-santos-core", "status": "proposed" },
+      { "prefix": "2", "regionId": "los-santos-outer", "status": "proposed" },
+      { "prefix": "3", "regionId": "western-blaine-county", "status": "proposed" },
+      { "prefix": "4", "regionId": "sandy-shores-alamo-sea", "status": "proposed" },
+      { "prefix": "5", "regionId": "eastern-blaine-county", "status": "proposed" },
+      { "prefix": "6", "regionId": "northern-blaine-county", "status": "proposed" },
+      { "prefix": "7", "regionId": "highlands-wilderness", "status": "proposed" },
+      { "prefix": "8", "regionId": "transport-corridors-reserved", "status": "reserved" },
+      { "prefix": "9", "regionId": "special-purpose-reserved", "status": "reserved" }
+    ],
+    "sectorRegister": "postal-sectors.json",
+    "assignmentRule": "region digit + two-digit geographic sector + two-digit reviewed anchor sequence"
+  },
+  "postals": []
+}
