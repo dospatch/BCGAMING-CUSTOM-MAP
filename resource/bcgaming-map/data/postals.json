@@ -5,6 +5,7 @@
   "numberingPlan": {
     "strategy": "hybrid-grid-road",
     "status": "proposed",
+    "format": "R-SS-AA",
     "codeLength": 4,
     "regionBands": [
       { "prefix": "1", "regionId": "los-santos-core", "status": "proposed" },
@@ -16,7 +17,9 @@
       { "prefix": "7", "regionId": "highlands-wilderness", "status": "proposed" },
       { "prefix": "8", "regionId": "transport-corridors-reserved", "status": "reserved" },
       { "prefix": "9", "regionId": "special-purpose-reserved", "status": "reserved" }
-    ]
+    ],
+    "sectorRegister": "postal-sectors.json",
+    "assignmentRule": "region digit + two-digit geographic sector + two-digit reviewed anchor sequence"
   },
   "postals": []
 }
