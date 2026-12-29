@@ -9,7 +9,7 @@ The original BCGAMING postal plan uses a hybrid geographic-grid and road-anchor 
 - `docs/POSTAL-BACKUP-AND-CHANGE-CONTROL.md` for immutable snapshots and recovery.
 - `resource/bcgaming-map/data/postal-sectors.json` for the initially empty geographic sector register.
 
-Four-digit codes use the `R-SS-AA` structure: one region digit, two sector digits, and two anchor-sequence digits. Store codes as strings. Region/sector geometry must be reviewed before any anchor numbers are assigned.
+Four-digit codes use the `R-AAA` structure: one region digit and a three-digit region-wide anchor sequence; sector is stored as separate metadata. Store codes as strings. Region/sector geometry must be reviewed before any anchor numbers are assigned.
 
 Postal register example (illustrative only; do not use these values as real San Andreas locations):
 
@@ -21,11 +21,11 @@ Postal register example (illustrative only; do not use these values as real San 
   "numberingPlan": {
     "strategy": "hybrid-grid-road",
     "status": "proposed",
-    "format": "R-SS-AA",
+    "format": "R-AAA",
     "codeLength": 4,
     "regionBands": [],
     "sectorRegister": "postal-sectors.json",
-    "assignmentRule": "region digit + two-digit geographic sector + two-digit reviewed anchor sequence"
+    "assignmentRule": "region digit + three-digit region-wide sequence allocated in documented geographic-sector order"
   },
   "postals": [
     {
