@@ -119,6 +119,44 @@ class PostalValidatorTests(unittest.TestCase):
         self.assertTrue(any(".x must be a finite GTA world coordinate" in error for error in errors))
         self.assertTrue(any(".sourceRef is required" in error for error in errors))
 
+    def test_verified_record_requires_reviewed_sector(self):
+        postals, sectors = valid_documents()
+        sectors["regions"][0]["sectors"][0]["status"] = "proposed"
+        postals["postals"] = [{
+            "id": "postal-reviewed-gate",
+            "code": "1001",
+            "regionId": "los-santos-core",
+            "sectorId": "los-santos-core-01",
+            "status": "verified",
+            "verified": True,
+            "x": 10.0,
+            "y": 20.0,
+            "z": 30.0,
+            "sourceRef": "test-capture",
+            "verificationNotes": "Fixture-only validation test",
+            "verifiedAt": "2026-01-01",
+        }]
+        errors = validate(postals, sectors)
+        self.assertTrue(any("requires a reviewed sector" in error for error in errors))
+
+    def test_verified_record_passes_when_sector_reviewed(self):
+        postals, sectors = valid_documents()
+        postals["postals"] = [{
+            "id": "postal-reviewed-pass",
+            "code": "1001",
+            "regionId": "los-santos-core",
+            "sectorId": "los-santos-core-01",
+            "status": "verified",
+            "verified": True,
+            "x": 10.0,
+            "y": 20.0,
+            "z": 30.0,
+            "sourceRef": "test-capture",
+            "verificationNotes": "Fixture-only validation test",
+            "verifiedAt": "2026-01-01",
+        }]
+        self.assertEqual(validate(postals, sectors), [])
+
 
 if __name__ == "__main__":
     unittest.main()
