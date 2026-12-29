@@ -52,6 +52,8 @@ Postal register example (illustrative only; do not use these values as real San 
 
 The sample code and coordinates are format examples only. Postal codes and coordinates must be authored from reviewed GTA world coordinates and checked in-game. The runtime must continue to ignore every record unless `verified` is exactly `true`.
 
+Run the first-pass offline validator from the repository root with `python tools/validate_postals.py`. It checks register structure, four-digit code format, uniqueness, region/sector references, reserved prefixes, coordinate bounds and required verification metadata. Local execution and automated test fixtures remain pending.
+
 ## Postal sector register
 
 `postal-sectors.json` stores region and sector definitions separately from postal anchors. Each populated sector should have a stable ID, region digit/ID, two-digit sector number, display label, boundary geometry or reviewed boundary reference, ordering rationale, status, source/provenance, reviewer and verification date. It currently contains proposed regions with empty sector arrays; no boundaries have been invented.
