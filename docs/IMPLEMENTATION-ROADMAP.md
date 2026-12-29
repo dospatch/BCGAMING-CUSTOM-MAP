@@ -10,20 +10,22 @@
 - [x] Research candidate basemap/postal sources and document licensing/provenance gaps in `docs/MAP-DATA-SOURCE-REVIEW.md`.
 - [ ] Select a legally reusable base map/artwork source and record its license (blocked pending upstream image-rights confirmation or an original basemap).
 - [ ] Define world-coordinate to map-pixel transform and validate it in-game.
-- [x] Define original hybrid grid-and-road postal strategy and proposed regional number bands (`docs/POSTAL-SYSTEM-DESIGN.md`).
-- [x] Create an empty, versioned postal register with proposed/reserved bands; no postal points assigned.
+- [x] Approve original hybrid grid-and-road postal numbering design (`docs/POSTAL-SYSTEM-DESIGN.md`).
+- [x] Define four-digit R-SS-AA numbering: region digit, geographic sector, reviewed road/access anchor sequence.
+- [x] Create empty postal register and empty sector register; no postal codes or coordinates assigned.
+- [x] Document immutable dated postal snapshots and offline backup requirements.
 - [ ] Establish geographic sector boundaries after basemap coordinate calibration.
-- [ ] Author original postal anchors in-game, one region at a time.
+- [ ] Author original postal anchors in-game, one region/sector at a time.
 - [ ] Verify postal locations against GTA world coordinates and promote only reviewed records.
 - [ ] Build districts, streets, highways, landmarks, and service jurisdictions.
-- [ ] Add data validation scripts and provenance metadata.
+- [ ] Add automated validation for JSON, code/ID uniqueness, region/sector references, provenance and verified-only runtime behavior.
 
 ## Phase 2 — Standalone FiveM resource
 - [x] Resource manifest, configuration, client/server separation.
 - [x] Postal command and nearest-postal lookup engine (awaits verified data).
 - [x] NUI map foundation with layer toggles and BCGAMING branding (geographic projection/artwork pending).
 - [x] Waypoint callback for known world coordinates.
-- [ ] Pan/zoom over the coordinate-aligned geographic artwork, searchable verified datasets, and map legend.
+- [ ] Pan/zoom over coordinate-aligned geographic artwork, searchable verified datasets, and map legend.
 - [ ] Performance checks for large marker sets.
 
 ## Phase 3 — Operational layers
